@@ -1,0 +1,41 @@
+
+<div class="container">
+<h1>All movies Data</h1>
+  <table class="table table-striped">
+  <thead>
+    <tr>
+      
+      <th scope="col">Movies</th>
+      <th scope="col">Gener</th>
+       <% if logged_in? %>
+      <th scope="col">Actions</th>
+      <%end%>
+    </tr>
+  </thead>
+  <tbody>
+    
+    
+        <% @movies.each do |movie| %>
+    
+        <tr>
+            <td><%= movie.name %></td>
+            <td><%= movie.genre.name%></td>
+             <% if logged_in? %>
+            <td><%= button_to "Delete", movie_path(movie), method: :delete, data: { confirm: "Are you sure?" } ,class:"card-link btn btn-danger" %></div></td>
+            <%end%>
+        </tr>   
+        <% end %>
+      
+</td>
+      
+    </tr>
+    
+  </tbody>
+
+
+</table>
+  <div class="flickr_pagination mt-2 mb-5">
+  <%= will_paginate(@movies, container: false) %>
+</div>
+
+</div>

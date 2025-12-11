@@ -1,0 +1,28 @@
+<h1>Customers#edit</h1>
+<p>Find me in app/views/customers/edit.html.erb</p>
+<div class="container">
+<%= form_with model: @customer do |f| %>
+<% if @customer.errors.any? %>
+    <div>
+      <ul>
+        <% @customer.errors.full_messages.each do |msg| %>
+        <li class="text-danger"><%= msg %></li>
+      <% end %>
+      </ul>
+    </div>
+  <% end %>
+  <p><%= f.label :name %><br>
+  <%= f.text_field :name  %>
+  </p>
+  <p>
+    <%= f.label :membership_type%><br>
+    <%= f.collection_select :membership_id, Membership.all, :id, :membership_type, prompt: "Select Membership" %>
+  </p>
+  <p>
+    Date of Birth : <br>
+    <%= f.date_field :dob, class: "datepicker" %>
+  </p>
+  
+  <%= f.submit "save" %>
+<% end %>
+</div>

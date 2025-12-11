@@ -1,0 +1,51 @@
+
+<p>Find me in app/views/rentalmovies/index.html.erb</p>
+
+
+
+
+
+
+<div class="container">
+  <% if logged_in? %>
+    <%= link_to "Rent a Movie", new_rentalmovie_path, class: "btn btn-secondary mb-5" %>
+  <%end%>
+<h1>All Rental movies</h1>
+  <table class="table table-striped">
+  <thead>
+    <tr>
+      
+      <th scope="col">Movies</th>
+      <th scope="col">Customer</th>
+      <% if logged_in? %>
+      <th scope="col">Actions</th>
+      <%end%>
+    </tr>
+  </thead>
+  <tbody>
+    
+   
+        <% @rentalmovies.each do |m| %>
+        <tr>
+        <td><%= m.customer.name %></td>
+        <td><%= m.movie.name %></td>
+
+        
+        <td>
+          <% if logged_in? %>
+          <%= button_to "Delete", rentalmovie_path(m), method: :delete,
+                data: { confirm: "Are you sure?" },
+                class: "btn btn-danger btn-sm" %>
+          <%end%>
+        </td>
+        </tr>
+        <% end %>
+      
+
+      
+    
+    
+  </tbody>
+</table>
+
+</div>

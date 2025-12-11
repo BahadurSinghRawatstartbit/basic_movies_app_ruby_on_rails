@@ -1,0 +1,10 @@
+<h1>Movies Details</h1>
+
+<h1><%= @movie.name%></h1>
+
+<p><strong>Director</strong> <%= @movie.director %></p>
+<p><strong>Released year</strong> <%= @movie.released_year %></p>
+<p><strong>Gener</strong> <%= @movie.genre %></p>
+
+<%= link_to "Edit", edit_movie_path(@movie) %> |
+<%= link_to "Back", movies_path %>

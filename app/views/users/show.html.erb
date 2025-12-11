@@ -1,0 +1,17 @@
+<% if logged_in? && current_user %>
+<div class="container">
+    <h1>User Profile</h1>
+
+<h1>User Name :<%= @user.username%></h1>
+
+<p><strong>User Email:</strong> <%= @user.email %></p>
+
+
+
+<%= link_to "Edit", edit_user_path(@user) %> |
+<%= link_to "Back", movies_path %>
+
+</div>
+<%end%>
+
+

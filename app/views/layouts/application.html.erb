@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>MyMovies</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM" crossorigin="anonymous"></script> 
+    <%= stylesheet_link_tag 'application', media: 'all', 'data-turbolinks-track': 'reload' %>
+    <%= javascript_pack_tag 'application', 'data-turbolinks-track': 'reload' %>
+  </head>
+
+  <body>
+    <nav class="navbar navbar-expand-lg bg-danger">
+  <div class="container-fluid">
+<%= link_to "MY MOVIES", root_path, class: "nav-link active" %>    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+        <li class="nav-item">
+          <%= link_to "New Rental", rentalmovies_path, class: "nav-link active" %>
+        </li>
+        <li class="nav-item">
+          <%= link_to "Customers", customers_path , class: "nav-link" %>
+        </li>
+        <li class="nav-item">
+          <%= link_to "Movies", movies_path , class: "nav-link" %>
+        </li>
+
+
+        </ul>
+      <% if logged_in? %>
+        <li class="nav-item list-unstyled mx-3">
+          
+          <% if current_user.admin? %>
+          <p>(Admin)<%= link_to current_user.username, user_path(current_user), class: "nav-link " %></p>
+          <%else%>
+          <%= link_to current_user.username, user_path(current_user), class: "nav-link " %>
+          <%end%>
+           
+          <%# <%= link_to current_user.username, user_path(current_user), class: "nav-link btn  btn-secondary" %>
+        </li>
+        <li class="nav-item list-unstyled">
+          <%= link_to 'Logout', logout_path, class: "nav-link ", method: :delete %>
+        </li>
+      <% else %>
+        <li class="nav-item list-unstyled mx-3">
+          <%= link_to 'Log in', login_path, class: "nav-link " %>
+        </li>
+        <li class="nav-item list-unstyled">
+          <%= link_to 'Sign up', signup_path, class: "nav-link " %>
+        </li>
+      <% end %>
+      </ul>
+      </ul>
+      
+    </div>
+  </div>
+</nav>
+ <div class="container">
+  <%# <div class="alert alert-success" role="alert"> %>
+   <p style="color: red;"><%= flash[:notice] %>
+<%# </div> %>
+<%# <div class="alert alert-warning" role="alert"> %>
+   <p style="color: black;"><%= flash[:alert] %>
+<%# </div> %>
+ 
+    <%= yield %>
+ </div>
+  </body>
+</html>
+
+ <%# <p style="color: red;"><%= flash[:notice] %>
+  <%# <p style="color: black;"><%= flash[:alert] %>

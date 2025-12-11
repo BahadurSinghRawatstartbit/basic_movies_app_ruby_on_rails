@@ -1,0 +1,39 @@
+<div class="container">
+    <h1>All Customers Data</h1>
+  
+<table class="table table-striped">
+  <thead>
+    <tr>
+      
+      <th scope="col">Customers</th>
+      <th scope="col">Member-Ship Type</th>
+      <% if logged_in? %>
+      <th scope="col">Actions</th>
+      <%end%>
+    </tr>
+  </thead>
+  <tbody>
+    
+    
+        <% @customers.each do |customer| %>
+        <%# <%= render "card", customer: customer %>
+        <tr>
+            <td><%= customer.name %></td>
+            <td><%= customer.membership.membership_type%></td>
+            <% if logged_in? %>
+            <td><%= button_to "Delete", customer_path(customer), method: :delete, data: { confirm: "Are you sure?" } ,class:"card-link btn btn-danger" %></div></td>
+            <%end%>
+        </tr>   <%# <%= button_to "Delete", customer_path(@customer), method: :delete, data: { confirm: "Are you sure?" } %> 
+        <% end %>
+      
+</td>
+      
+    </tr>
+    
+  </tbody>
+ 
+</table>
+ <div class="flickr_pagination mt-2 mb-5">
+    <%= will_paginate @customers, :container => false %>
+  </div>
+</div>

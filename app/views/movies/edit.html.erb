@@ -1,0 +1,30 @@
+
+<div class="container">
+  <h1>Movies#edit</h1>
+<p>Find me in app/views/movies/new.html.erb</p>
+<%= form_with model: @movie do |f| %>
+<% if @movie.errors.any? %>
+    <div>
+      <ul>
+        <% @movie.errors.full_messages.each do |msg| %>
+        <li class="text-danger"><%= msg %></li>
+      <% end %>
+      </ul>
+    </div>
+  <% end %>
+  <p class="mt-5">Movie <%= f.label :name %><br>
+  <%= f.text_field :name , placeholder: "name:Jhon Doe" %>
+  </p>
+  <p><%= f.label :director %><br>
+  <%= f.text_field :director , placeholder: "name:Jhon Doe" %>
+  </p>
+  <p><%= f.label :released_year %><br>
+  <%= f.text_field :released_year , placeholder: "2025" %>
+  </p>
+  <p>Gener
+    <%= f.label :name%><br>
+    <%= f.collection_select :genre_id, Genre.all, :id, :name, prompt: "Select Gener" %>
+  </p>
+  <%= f.submit "save" %>
+<% end %>
+</div>

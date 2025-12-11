@@ -1,0 +1,27 @@
+<h1>Customers#new</h1>
+<div class="container">
+<%= form_with model: @customer do |f| %>
+<% if @customer.errors.any? %>
+    <div>
+      <ul>
+        <% @customer.errors.full_messages.each do |msg| %>
+        <li class="text-danger"><%= msg %></li>
+      <% end %>
+      </ul>
+    </div>
+  <% end %>
+  <p><%= f.label :name %><br>
+  <%= f.text_field :name , placeholder: "name:Jhon Doe" %>
+  </p>
+  <p>
+    <%= f.label :membership_type%><br>
+    <%= f.collection_select :membership_id, Membership.all, :id, :membership_type, prompt: "Select Membership" %>
+  </p>
+  <p>
+    Date of Birth : <br>
+    <%= f.date_field :dob, class: "datepicker" %>
+  </p>
+  
+  <%= f.submit "Create Customer" %>
+<% end %>
+</div>

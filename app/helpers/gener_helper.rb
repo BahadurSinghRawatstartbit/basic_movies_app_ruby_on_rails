@@ -1,0 +1,2 @@
+module GenerHelper
+end

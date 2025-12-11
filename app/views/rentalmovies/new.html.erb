@@ -1,0 +1,36 @@
+
+<div class="container">
+<h2>Select Movie & Customer</h2>
+
+<%= form_with model: @rentalmovies do |f| %>
+
+  <% if @rentalmovies.errors.any? %>
+    <div>
+      <ul>
+        <% @rentalmovies.errors.full_messages.each do |msg| %>
+        <li class="text-danger"><%= msg %></li>
+      <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <fieldset class="mt-5">
+    <legend>Rental Movie Form</legend>
+    <div class="mb-3">
+        <%= f.label :movie_id, "Select Movie" ,class: "form-label" %>
+      <%= f.collection_select :movie_id, @movies, :id, :name,
+          prompt: "Select Movie" ,class: "form-select" %>
+      
+    </div>
+    <div class="mb-3">
+        <%= f.label :customer_id, "Select Customer",class: "form-label" %>
+    <%= f.collection_select :customer_id, @customers, :id, :name,
+          prompt: "Select Customer",class: "form-select" %>
+
+    </div>
+    <%= f.submit "Submit" ,class: "btn btn-primary"%>
+  </fieldset>
+
+<% end %>
+
+</div>

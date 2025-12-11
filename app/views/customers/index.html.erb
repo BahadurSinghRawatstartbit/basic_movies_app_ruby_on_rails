@@ -1,0 +1,40 @@
+<p>Find me in app/views/customers/index.html.erb</p>
+<% if logged_in? %>
+<%= link_to "New Customer", new_customer_path, class: "btn btn-secondary mb-5" %>
+<%end%>
+<h1>All Customers</h1>
+  
+<table class="table table-striped">
+  <thead>
+    <tr>
+      
+      <th scope="col">Customers</th>
+      <th scope="col">Member-Ship Type</th>
+      <% if logged_in? %>
+      <th scope="col">Actions</th>
+      <%end%>
+    </tr>
+  </thead>
+  <tbody>
+    
+    
+        <% @customers.each do |customer| %>
+        <%# <%= render "card", customer: customer %>
+        <tr>
+            <td><%= customer.name %></td>
+            <td><%= customer.membership.membership_type%></td>
+            <% if logged_in? %>
+            <td><%= button_to "Delete", customer_path(customer), method: :delete, data: { confirm: "Are you sure?" } ,class:"card-link btn btn-danger" %></div></td>
+            <%end%>
+        </tr>   <%# <%= button_to "Delete", customer_path(@customer), method: :delete, data: { confirm: "Are you sure?" } %> 
+        <% end %>
+      
+</td>
+      
+    </tr>
+    
+  </tbody>
+  <div class="flickr_pagination mt-2 mb-2">
+    <%= will_paginate @customers, :container => false %>
+  </div>
+</table>
